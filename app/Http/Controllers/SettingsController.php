@@ -245,6 +245,19 @@ class SettingsController extends Controller
             'mdd_id'    =>  $id
         ]);
 
+        // A DefragLive prize won before this account existed gets this
+        // account as its suggested owner. Nothing is sent: the admin confirms
+        // the account in Prize payouts first.
+        try {
+            \App\Models\DefragliveContest::where('winner_mdd_id', $id)
+                ->whereNull('winner_user_id')
+                ->whereNotIn('status', \App\Models\DefragliveContest::RESOLVED_STATUSES)
+                ->get()
+                ->each(fn ($contest) => app(\App\Services\PrizeClaims::class)->ensureFor($contest));
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('mDd linked, but the prize claim failed', ['mdd_id' => $id, 'error' => $e->getMessage()]);
+        }
+
         // Ensure mdd_profiles record exists, link user_id
         $mddProfile = \App\Models\MddProfile::find($id);
         if ($mddProfile) {

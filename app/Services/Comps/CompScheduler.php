@@ -132,6 +132,14 @@ class CompScheduler
             // anybody happened to remember.
             $owed = $this->payouts->ensureFor($round->refresh());
 
+            // Each winner gets an email with the payout form link, once.
+            try {
+                \App\Models\CompPayout::where('comp_round_id', $round->id)->pending()->get()
+                    ->each(fn ($payout) => app(\App\Services\PrizeClaims::class)->ensureFor($payout, email: true));
+            } catch (\Throwable $e) {
+                \Illuminate\Support\Facades\Log::warning('Round finished, but the payout claims failed', ['round' => $round->id, 'error' => $e->getMessage()]);
+            }
+
             $done[] = "round {$round->id}: finished, standings frozen, "
                 . ($released + $alsoReleased) . ' demo(s) released'
                 . ($owed > 0 ? ", {$owed} prize(s) awaiting payout" : '');

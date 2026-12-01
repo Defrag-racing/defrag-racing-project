@@ -28,9 +28,9 @@ class CompMapReportResource extends Resource
 
     protected static ?string $navigationLabel = 'Comps: impossible maps';
 
-    protected static ?string $navigationGroup = 'Comps';
+    protected static ?string $navigationGroup = 'Contests';
 
-    protected static ?int $navigationSort = 2;
+    protected static ?int $navigationSort = 4;
 
     public static function canAccess(): bool
     {

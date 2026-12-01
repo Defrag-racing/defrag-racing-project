@@ -31,9 +31,9 @@ class CompsControl extends Page
 
     protected static ?string $navigationLabel = 'Comps: control';
 
-    protected static ?string $navigationGroup = 'Comps';
+    protected static ?string $navigationGroup = 'Contests';
 
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 2;
 
     protected static string $view = 'filament.pages.comps-control';
 

@@ -33,9 +33,9 @@ class CompSubmissionResource extends Resource
 
     protected static ?string $navigationLabel = 'Comps: entries';
 
-    protected static ?string $navigationGroup = 'Comps';
+    protected static ?string $navigationGroup = 'Contests';
 
-    protected static ?int $navigationSort = 4;
+    protected static ?int $navigationSort = 7;
 
     public static function canAccess(): bool
     {

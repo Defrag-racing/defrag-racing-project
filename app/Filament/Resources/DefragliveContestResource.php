@@ -19,11 +19,11 @@ class DefragliveContestResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-trophy';
 
-    protected static ?string $navigationGroup = 'DefragLive';
+    protected static ?string $navigationGroup = 'Contests';
 
-    protected static ?string $navigationLabel = 'Watch Contests';
+    protected static ?string $navigationLabel = 'DefragLive: Watch Contests';
 
-    protected static ?int $navigationSort = 20;
+    protected static ?int $navigationSort = 8;
 
     public static function canAccess(): bool
     {

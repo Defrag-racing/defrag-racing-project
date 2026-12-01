@@ -26,9 +26,9 @@ class PrizeClaimResource extends Resource
 
     protected static ?string $navigationLabel = 'Prize payouts';
 
-    protected static ?string $navigationGroup = 'Comps';
+    protected static ?string $navigationGroup = 'Contests';
 
-    protected static ?int $navigationSort = 2;
+    protected static ?int $navigationSort = 1;
 
     protected static ?string $modelLabel = 'prize payout';
 

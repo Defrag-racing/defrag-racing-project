@@ -35,9 +35,9 @@ class CompDemoReportResource extends Resource
 
     protected static ?string $navigationLabel = 'Comps: demo reports';
 
-    protected static ?string $navigationGroup = 'Comps';
+    protected static ?string $navigationGroup = 'Contests';
 
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 6;
 
     public static function canAccess(): bool
     {

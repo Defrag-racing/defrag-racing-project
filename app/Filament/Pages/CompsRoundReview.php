@@ -36,9 +36,9 @@ class CompsRoundReview extends Page
 
     protected static ?string $navigationLabel = 'Comps: round review';
 
-    protected static ?string $navigationGroup = 'Comps';
+    protected static ?string $navigationGroup = 'Contests';
 
-    protected static ?int $navigationSort = 2;
+    protected static ?int $navigationSort = 3;
 
     protected static string $view = 'filament.pages.comps-round-review';
 

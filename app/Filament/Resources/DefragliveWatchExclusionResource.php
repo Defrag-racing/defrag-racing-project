@@ -24,11 +24,11 @@ class DefragliveWatchExclusionResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-no-symbol';
 
-    protected static ?string $navigationGroup = 'DefragLive';
+    protected static ?string $navigationGroup = 'Contests';
 
-    protected static ?string $navigationLabel = 'Contest Bans';
+    protected static ?string $navigationLabel = 'DefragLive: Contest Bans';
 
-    protected static ?int $navigationSort = 25;
+    protected static ?int $navigationSort = 9;
 
     public static function canAccess(): bool
     {

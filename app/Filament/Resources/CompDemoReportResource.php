@@ -5,7 +5,9 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\CompDemoReportResource\Pages;
 use App\Filament\Resources\UserResource;
 use App\Models\CompDemoReport;
+use App\Services\Comps\CompReportReplies;
 use App\Services\Comps\ResultsCalculator;
+use Filament\Forms;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Tables;
@@ -98,7 +100,10 @@ class CompDemoReportResource extends Resource
                 Tables\Columns\TextColumn::make('reason')
                     ->limit(60)
                     ->wrap()
-                    ->tooltip(fn (CompDemoReport $r) => $r->reason),
+                    ->tooltip(fn (CompDemoReport $r) => $r->reason)
+                    // What the admin answered, so a closed report still
+                    // shows what the player was told.
+                    ->description(fn (CompDemoReport $r) => $r->admin_reply ? 'Answer: ' . \Illuminate\Support\Str::limit($r->admin_reply, 80) : null),
 
                 Tables\Columns\TextColumn::make('status')
                     ->badge()
@@ -144,7 +149,14 @@ class CompDemoReportResource extends Resource
                     ->visible(fn (CompDemoReport $r) => $r->status === 'open' && $r->submission !== null)
                     ->requiresConfirmation()
                     ->modalDescription('Drops the entry from comps and rebuilds the standings without it. The demo stays in the demo database.')
-                    ->action(function (CompDemoReport $r) {
+                    ->form([
+                        Forms\Components\Textarea::make('reply')
+                            ->label('Reply to the player')
+                            ->helperText('Optional. The player who sent the report gets it as a site notification and an email, and sees it on their "My comps reports" page. Write in English.')
+                            ->rows(5)
+                            ->maxLength(5000),
+                    ])
+                    ->action(function (CompDemoReport $r, array $data) {
                         $submission = $r->submission;
 
                         $submission?->update([
@@ -171,6 +183,8 @@ class CompDemoReportResource extends Resource
                             app(ResultsCalculator::class)->freeze($round);
                         }
 
+                        app(CompReportReplies::class)->reply($r, (string) ($data['reply'] ?? ''));
+
                         Notification::make()->title('Entry removed, standings rebuilt')->success()->send();
                     }),
 
@@ -179,13 +193,23 @@ class CompDemoReportResource extends Resource
                     ->icon('heroicon-o-x-mark')
                     ->color('gray')
                     ->visible(fn (CompDemoReport $r) => $r->status === 'open')
-                    ->requiresConfirmation()
-                    ->action(function (CompDemoReport $r) {
+                    ->modalHeading(fn (CompDemoReport $r) => $r->kind === CompDemoReport::HELP ? 'Answer the player' : 'Dismiss the report')
+                    ->modalSubmitActionLabel(fn (CompDemoReport $r) => $r->kind === CompDemoReport::HELP ? 'Close and send' : 'Dismiss')
+                    ->form([
+                        Forms\Components\Textarea::make('reply')
+                            ->label('Reply to the player')
+                            ->helperText('Optional. The player who sent the report gets it as a site notification and an email, and sees it on their "My comps reports" page. Write in English.')
+                            ->rows(5)
+                            ->maxLength(5000),
+                    ])
+                    ->action(function (CompDemoReport $r, array $data) {
                         $r->update([
                             'status' => 'dismissed',
                             'resolved_by' => auth()->id(),
                             'resolved_at' => now(),
                         ]);
+
+                        app(CompReportReplies::class)->reply($r, (string) ($data['reply'] ?? ''));
 
                         Notification::make()->title('Dismissed')->success()->send();
                     }),

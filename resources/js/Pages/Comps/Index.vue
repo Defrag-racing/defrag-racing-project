@@ -1228,7 +1228,7 @@ export default {
                                  validity note is a cvar we saw, not a verdict.
                                  This is how somebody disagrees with it. -->
                             <template v-if="entry.status !== 'valid' && entry.status !== 'pending' && entry.demo_id">
-                                <span v-if="entry.reported" class="text-xs text-gray-300">{{ $t('Sent to an admin') }}</span>
+                                <Link v-if="entry.reported" :href="route('comps.reports')" class="text-xs text-gray-300 underline decoration-gray-500/50 hover:text-white">{{ $t('Sent to an admin') }}</Link>
                                 <button
                                     v-else
                                     type="button"
@@ -1272,7 +1272,7 @@ export default {
                             <!-- An unreadable demo is the one case where the site
                                  cannot say what went wrong, so it hands over the person
                                  who can look at the file. -->
-                            <span v-if="notice.reported" class="text-xs text-gray-300">{{ $t('Sent to an admin') }}</span>
+                            <Link v-if="notice.reported" :href="route('comps.reports')" class="text-xs text-gray-300 underline decoration-gray-500/50 hover:text-white">{{ $t('Sent to an admin') }}</Link>
                             <button
                                 v-else
                                 type="button"

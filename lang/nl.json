@@ -4473,5 +4473,17 @@
     "Payout in progress": "Uitbetaling bezig",
     "The winner got a link to choose how to receive the prize.": "De winnaar kreeg een link om te kiezen hoe hij de prijs ontvangt.",
     "The winner sent their payout details. The admin pays out by hand.": "De winnaar heeft zijn uitbetalingsgegevens gestuurd. De admin betaalt met de hand uit.",
-    "Forwarded to the next winner": "Doorgegeven aan de volgende winnaar"
+    "Forwarded to the next winner": "Doorgegeven aan de volgende winnaar",
+    "An admin answered your comps report": "Een admin heeft je comps-melding beantwoord",
+    "An admin answered your comps report:": "Een admin heeft je comps-melding beantwoord:",
+    "Hi :name,": "Hoi :name,",
+    "An admin answered your report about the demo :demo.": "Een admin heeft je melding over de demo :demo beantwoord.",
+    "Your report": "Je melding",
+    "Answer": "Antwoord",
+    "My comps reports": "Mijn comps-meldingen",
+    "Reports you sent about comps demos, and what the admin answered.": "Meldingen die je over comps-demo's hebt gestuurd, en wat de admin antwoordde.",
+    "You have not sent any reports yet.": "Je hebt nog geen meldingen gestuurd.",
+    "Report accepted": "Melding aanvaard",
+    "Report closed": "Melding gesloten",
+    "The admin closed this report without a message.": "De admin heeft deze melding zonder bericht gesloten."
 }

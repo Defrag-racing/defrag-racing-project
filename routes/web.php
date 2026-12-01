@@ -158,6 +158,11 @@ Route::get('/comps/check', [\App\Http\Controllers\DemoCheckController::class, 's
 Route::post('/comps/check', [\App\Http\Controllers\DemoCheckController::class, 'check'])
     ->middleware('throttle:20,1')
     ->name('comps.check.run');
+// The player's own demo reports and the admin's answers. Above /comps/{comp}
+// for the same reason as /comps/check.
+Route::get('/comps/reports', [\App\Http\Controllers\CompsController::class, 'reports'])
+    ->middleware('auth')
+    ->name('comps.reports');
 Route::get('/comps/{comp}', [\App\Http\Controllers\CompsController::class, 'show'])->name('comps.show');
 // The week's demos in one 7z, once the round is over. Building one is a
 // handful of B2 reads and a 7z run, so the throttle is per archive rather

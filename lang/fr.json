@@ -4473,5 +4473,17 @@
     "Payout in progress": "Paiement en cours",
     "The winner got a link to choose how to receive the prize.": "Le gagnant a reçu un lien pour choisir comment recevoir son prix.",
     "The winner sent their payout details. The admin pays out by hand.": "Le gagnant a envoyé ses informations de paiement. L'admin paie à la main.",
-    "Forwarded to the next winner": "Transmis au prochain gagnant"
+    "Forwarded to the next winner": "Transmis au prochain gagnant",
+    "An admin answered your comps report": "Un admin a répondu à ton signalement comps",
+    "An admin answered your comps report:": "Un admin a répondu à ton signalement comps :",
+    "Hi :name,": "Salut :name,",
+    "An admin answered your report about the demo :demo.": "Un admin a répondu à ton signalement sur la démo :demo.",
+    "Your report": "Ton signalement",
+    "Answer": "Réponse",
+    "My comps reports": "Mes signalements comps",
+    "Reports you sent about comps demos, and what the admin answered.": "Les signalements que tu as envoyés sur des démos comps, et ce que l'admin a répondu.",
+    "You have not sent any reports yet.": "Tu n'as encore envoyé aucun signalement.",
+    "Report accepted": "Signalement accepté",
+    "Report closed": "Signalement clos",
+    "The admin closed this report without a message.": "L'admin a clos ce signalement sans message."
 }

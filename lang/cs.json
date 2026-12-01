@@ -4473,5 +4473,17 @@
     "Payout in progress": "Výplata probíhá",
     "The winner got a link to choose how to receive the prize.": "Výherce dostal odkaz, kde si vybere, jak chce výhru dostat.",
     "The winner sent their payout details. The admin pays out by hand.": "Výherce poslal údaje k výplatě. Admin vyplácí ručně.",
-    "Forwarded to the next winner": "Převedeno dalšímu výherci"
+    "Forwarded to the next winner": "Převedeno dalšímu výherci",
+    "An admin answered your comps report": "Admin odpověděl na tvůj comps report",
+    "An admin answered your comps report:": "Admin odpověděl na tvůj comps report:",
+    "Hi :name,": "Ahoj :name,",
+    "An admin answered your report about the demo :demo.": "Admin odpověděl na tvůj report k demu :demo.",
+    "Your report": "Tvůj report",
+    "Answer": "Odpověď",
+    "My comps reports": "Moje comps reporty",
+    "Reports you sent about comps demos, and what the admin answered.": "Reporty, které jsi poslal k comps demům, a co na ně admin odpověděl.",
+    "You have not sent any reports yet.": "Zatím jsi neposlal žádný report.",
+    "Report accepted": "Report přijat",
+    "Report closed": "Report uzavřen",
+    "The admin closed this report without a message.": "Admin tento report uzavřel bez zprávy."
 }

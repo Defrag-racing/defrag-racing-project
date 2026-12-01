@@ -35,6 +35,7 @@ class CompDemoReport extends Model
         'reported_by',
         'reason',
         'status',
+        'admin_reply',
         'resolved_by',
         'resolved_at',
     ];

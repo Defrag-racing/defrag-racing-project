@@ -4453,7 +4453,6 @@
     "Update my details": "Mijn gegevens bijwerken",
     "Send": "Versturen",
     "This page is only for you. Do not share its address.": "Deze pagina is alleen voor jou. Deel het adres niet.",
-    "You won a prize on defrag.racing": "Je hebt een prijs gewonnen op defrag.racing",
     "the comps :title (:physics)": "de comps :title (:physics)",
     "the DefragLive contest \":title\"": "de DefragLive-wedstrijd \":title\"",
     "Congratulations, :name!": "Gefeliciteerd, :name!",
@@ -4467,5 +4466,7 @@
     "This BIC / SWIFT code is not valid.": "Deze BIC / SWIFT-code is niet geldig.",
     "This address does not look like a :network address.": "Dit adres lijkt niet op een :network-adres.",
     "A Steam login name has only letters, numbers and underscores.": "Een Steam-inlognaam bevat alleen letters, cijfers en underscores.",
-    "You won a prize:": "Je hebt een prijs gewonnen:"
+    "You won a prize:": "Je hebt een prijs gewonnen:",
+    "Your prize: :amount - :source": "Je prijs: :amount - :source",
+    "Map: :map": "Map: :map"
 }

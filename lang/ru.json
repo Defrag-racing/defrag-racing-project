@@ -4453,7 +4453,6 @@
     "Update my details": "Обновить мои данные",
     "Send": "Отправить",
     "This page is only for you. Do not share its address.": "Эта страница только для тебя. Никому не отправляй её адрес.",
-    "You won a prize on defrag.racing": "Ты выиграл приз на defrag.racing",
     "the comps :title (:physics)": "comps :title (:physics)",
     "the DefragLive contest \":title\"": "конкурсе DefragLive «:title»",
     "Congratulations, :name!": "Поздравляем, :name!",
@@ -4467,5 +4466,7 @@
     "This BIC / SWIFT code is not valid.": "Этот код BIC / SWIFT недействителен.",
     "This address does not look like a :network address.": "Этот адрес не похож на адрес :network.",
     "A Steam login name has only letters, numbers and underscores.": "Логин Steam содержит только буквы, цифры и подчёркивания.",
-    "You won a prize:": "Ты выиграл приз:"
+    "You won a prize:": "Ты выиграл приз:",
+    "Your prize: :amount - :source": "Твой приз: :amount - :source",
+    "Map: :map": "Карта: :map"
 }

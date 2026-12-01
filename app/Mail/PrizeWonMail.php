@@ -25,7 +25,21 @@ class PrizeWonMail extends Mailable implements ShouldQueue
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: __('You won a prize on defrag.racing'));
+        // The source is in the subject too: a player who wins several rounds
+        // must see which one each email is about before opening it.
+        $prize = $this->claim->claimable;
+
+        $label = $prize instanceof CompPayout
+            ? __('Comps :title (:physics)', [
+                'title' => $prize->round?->comp?->title ?? '',
+                'physics' => strtoupper((string) $prize->physics),
+            ])
+            : __('DefragLive contest: :title', ['title' => $prize?->title ?? '']);
+
+        return new Envelope(subject: __('Your prize: :amount - :source', [
+            'amount' => $this->claim->formattedAmount(),
+            'source' => $label,
+        ]));
     }
 
     public function content(): Content
@@ -46,6 +60,9 @@ class PrizeWonMail extends Mailable implements ShouldQueue
                 'amount' => $this->claim->formattedAmount(),
                 'source' => $source,
                 'url' => $this->claim->url(),
+                'map' => $prize instanceof CompPayout
+                    ? $prize->round?->mapFor((string) $prize->physics)?->map?->name
+                    : null,
             ],
         );
     }

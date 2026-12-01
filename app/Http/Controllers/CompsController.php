@@ -949,7 +949,7 @@ class CompsController extends Controller
     {
         $out = [];
 
-        foreach (CompPayout::whereIn('comp_round_id', $roundIds)->get() as $payout) {
+        foreach (CompPayout::whereIn('comp_round_id', $roundIds)->with('prizeClaim')->get() as $payout) {
             $out[$payout->physics][$payout->user_id] = [
                 'status' => $payout->status,
                 'label' => $payout->label(),
@@ -958,6 +958,10 @@ class CompsController extends Controller
                 // a whole-amount settlement, two or three for a split.
                 'parts' => array_map(fn ($eur) => $this->money($eur), $payout->parts()),
                 'resolved_at' => $payout->resolved_at?->toIso8601String(),
+                // An unpaid prize is not a forgotten one: "contacted" or
+                // "received" from the payout form. Never the method or the
+                // details.
+                'stage' => $payout->prizeClaim?->publicStage(),
             ];
         }
 

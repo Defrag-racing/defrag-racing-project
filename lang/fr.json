@@ -4468,5 +4468,10 @@
     "A Steam login name has only letters, numbers and underscores.": "Un identifiant Steam ne contient que des lettres, des chiffres et des tirets bas.",
     "You won a prize:": "Tu as gagné un prix :",
     "Your prize: :amount - :source": "Ton prix : :amount - :source",
-    "Map: :map": "Carte : :map"
+    "Map: :map": "Carte : :map",
+    "Winner contacted": "Gagnant contacté",
+    "Payout in progress": "Paiement en cours",
+    "The winner got a link to choose how to receive the prize.": "Le gagnant a reçu un lien pour choisir comment recevoir son prix.",
+    "The winner sent their payout details. The admin pays out by hand.": "Le gagnant a envoyé ses informations de paiement. L'admin paie à la main.",
+    "Forwarded to the next winner": "Transmis au prochain gagnant"
 }

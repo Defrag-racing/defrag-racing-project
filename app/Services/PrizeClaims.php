@@ -98,6 +98,7 @@ class PrizeClaims
             'details' => null,
             'submitted_at' => null,
             'emailed_at' => null,
+            'contacted_at' => null,
         ]);
 
         return $claim->refresh();
@@ -148,7 +149,20 @@ class PrizeClaims
             'url' => $url,
         ]);
 
+        $this->markContacted($claim);
+
         return true;
+    }
+
+    /**
+     * The first time the winner heard about the link. Later reminders do not
+     * move it.
+     */
+    public function markContacted(PrizeClaim $claim): void
+    {
+        if (! $claim->contacted_at) {
+            $claim->update(['contacted_at' => now()]);
+        }
     }
 
     /**
@@ -209,6 +223,7 @@ class PrizeClaims
         }
 
         $claim->update(['emailed_at' => now()]);
+        $this->markContacted($claim);
 
         return true;
     }

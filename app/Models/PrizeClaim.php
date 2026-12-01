@@ -75,12 +75,14 @@ class PrizeClaim extends Model
         'details',
         'submitted_at',
         'emailed_at',
+        'contacted_at',
     ];
 
     protected $casts = [
         'details' => 'encrypted:array',
         'submitted_at' => 'datetime',
         'emailed_at' => 'datetime',
+        'contacted_at' => 'datetime',
         'account_confirmed_at' => 'datetime',
     ];
 
@@ -151,6 +153,49 @@ class PrizeClaim extends Model
         }
 
         return $this->submitted_at ? 'received' : 'waiting';
+    }
+
+    /**
+     * What the public comps and contest pages may say about a prize that is
+     * not settled yet: nothing about the method or the details, only that it
+     * is being handled. Null means the winner has not been told yet.
+     */
+    public function publicStage(): ?string
+    {
+        if ($this->isSettled()) {
+            return null;
+        }
+
+        if ($this->submitted_at) {
+            return 'received';
+        }
+
+        return $this->contacted_at ? 'contacted' : null;
+    }
+
+    /**
+     * The "Payout form" column on the comps prizes and contest admin lists.
+     * Null for a prize settled by hand before the form existed.
+     */
+    public static function adminStage(?self $claim): ?string
+    {
+        return match (true) {
+            $claim === null => null,
+            $claim->isSettled() => 'settled',
+            $claim->submitted_at !== null => 'details received',
+            $claim->contacted_at !== null => 'waiting for winner',
+            default => 'not sent',
+        };
+    }
+
+    public static function adminStageColor(?string $stage): string
+    {
+        return match ($stage) {
+            'details received' => 'warning',
+            'waiting for winner' => 'info',
+            'not sent' => 'danger',
+            default => 'gray',
+        };
     }
 
     public function amount(): float

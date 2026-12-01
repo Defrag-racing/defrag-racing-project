@@ -2,6 +2,7 @@
 import { Head, Link, router } from '@inertiajs/vue3';
 import { ref, computed, onMounted, onUnmounted, getCurrentInstance, watch } from 'vue';
 import { formatPrize } from '@/utils/currency';
+import { t } from '@/utils/i18n';
 
 const props = defineProps({
     contest: Object,
@@ -159,11 +160,13 @@ const fmtLong = (seconds) => {
 };
 
 // How a past contest's prize was settled (see DefragliveContest statuses).
-const statusLabel = (s) => ({
-    paid: 'paid',
-    donated: 'donated to the site',
-    forwarded: 'forwarded to next winner',
-}[s] || 'payout pending');
+// An unpaid one says how far the payout got, so it does not look forgotten.
+const STAGE_LABEL = { contacted: 'Winner contacted', received: 'Payout in progress' };
+const statusLabel = (s, stage) => t({
+    paid: 'Paid out',
+    donated: 'Donated to the website',
+    forwarded: 'Forwarded to the next winner',
+}[s] || STAGE_LABEL[stage] || 'Payout pending');
 const statusColor = (s) => ({
     paid: 'text-emerald-500',
     donated: 'text-sky-400',
@@ -527,7 +530,7 @@ const statusColor = (s) => ({
                             <div v-if="w.carried_over_amount > 0" class="text-[10px] text-purple-300/80 leading-tight">
                                 incl. {{ formatPrize(w.carried_over_amount, w.prize_currency) }} carried over
                             </div>
-                            <div class="text-[11px] uppercase" :class="statusColor(w.status)">{{ statusLabel(w.status) }}</div>
+                            <div class="text-[11px] uppercase" :class="statusColor(w.status)">{{ statusLabel(w.status, w.payout_stage) }}</div>
                         </div>
                     </div>
                 </div>

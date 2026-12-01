@@ -105,6 +105,7 @@ class DefragliveContestResource extends Resource
     {
         return $table
             ->striped()
+            ->modifyQueryUsing(fn (\Illuminate\Database\Eloquent\Builder $query) => $query->with('prizeClaim'))
             ->defaultSort('starts_at', 'desc')
             ->columns([
                 Tables\Columns\TextColumn::make('title')->searchable()->wrap(),
@@ -127,6 +128,15 @@ class DefragliveContestResource extends Resource
                     ->formatStateUsing(fn (?string $state, DefragliveContest $r) => $state
                         ? preg_replace('/\^[0-9A-Za-z]/', '', $state) . ($r->winner_tickets ? " ({$r->winner_tickets}/{$r->total_tickets})" : '')
                         : '-'),
+
+                // The payout form behind this prize. Click to pay it out.
+                Tables\Columns\TextColumn::make('payout_form')
+                    ->label('Payout form')
+                    ->badge()
+                                        ->state(fn ($record) => \App\Models\PrizeClaim::adminStage($record->prizeClaim))
+                    ->color(fn (?string $state) => \App\Models\PrizeClaim::adminStageColor($state))
+                    ->placeholder('-')
+                    ->url(fn ($record) => $record->prizeClaim ? PrizeClaimResource::getUrl('index') : null),
             ])
             ->actions([
                 // Run the watch-time-weighted raffle (best of three). Available

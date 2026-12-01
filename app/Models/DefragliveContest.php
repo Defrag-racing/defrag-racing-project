@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Services\DefragliveContestFunding;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
 
 /**
  * A DefragLive watch-time contest window. Winner is drawn by a watch-time-
@@ -115,6 +116,12 @@ class DefragliveContest extends Model
     public function winner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'winner_user_id');
+    }
+
+    /** The private payout link for this prize, once the winner was due it. */
+    public function prizeClaim(): MorphOne
+    {
+        return $this->morphOne(PrizeClaim::class, 'claimable');
     }
 
     /**

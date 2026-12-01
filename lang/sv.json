@@ -4468,5 +4468,10 @@
     "A Steam login name has only letters, numbers and underscores.": "Ett Steam-inloggningsnamn har bara bokstäver, siffror och understreck.",
     "You won a prize:": "Du har vunnit ett pris:",
     "Your prize: :amount - :source": "Ditt pris: :amount - :source",
-    "Map: :map": "Bana: :map"
+    "Map: :map": "Bana: :map",
+    "Winner contacted": "Vinnaren kontaktad",
+    "Payout in progress": "Utbetalning pågår",
+    "The winner got a link to choose how to receive the prize.": "Vinnaren fick en länk för att välja hur priset ska betalas ut.",
+    "The winner sent their payout details. The admin pays out by hand.": "Vinnaren har skickat sina utbetalningsuppgifter. Admin betalar ut för hand.",
+    "Forwarded to the next winner": "Vidareförd till nästa vinnare"
 }

@@ -4468,5 +4468,10 @@
     "A Steam login name has only letters, numbers and underscores.": "Přihlašovací jméno do Steamu obsahuje jen písmena, čísla a podtržítka.",
     "You won a prize:": "Vyhrál(a) jsi cenu:",
     "Your prize: :amount - :source": "Tvoje výhra: :amount - :source",
-    "Map: :map": "Mapa: :map"
+    "Map: :map": "Mapa: :map",
+    "Winner contacted": "Výherce kontaktován",
+    "Payout in progress": "Výplata probíhá",
+    "The winner got a link to choose how to receive the prize.": "Výherce dostal odkaz, kde si vybere, jak chce výhru dostat.",
+    "The winner sent their payout details. The admin pays out by hand.": "Výherce poslal údaje k výplatě. Admin vyplácí ručně.",
+    "Forwarded to the next winner": "Převedeno dalšímu výherci"
 }

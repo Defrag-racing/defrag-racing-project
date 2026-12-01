@@ -4468,5 +4468,10 @@
     "A Steam login name has only letters, numbers and underscores.": "Логін Steam містить лише літери, цифри та підкреслення.",
     "You won a prize:": "Ти виграв приз:",
     "Your prize: :amount - :source": "Твій приз: :amount - :source",
-    "Map: :map": "Мапа: :map"
+    "Map: :map": "Мапа: :map",
+    "Winner contacted": "Переможця повідомлено",
+    "Payout in progress": "Виплата триває",
+    "The winner got a link to choose how to receive the prize.": "Переможець отримав посилання, щоб обрати, як отримати приз.",
+    "The winner sent their payout details. The admin pays out by hand.": "Переможець надіслав дані для виплати. Адмін виплачує вручну.",
+    "Forwarded to the next winner": "Передано наступному переможцю"
 }

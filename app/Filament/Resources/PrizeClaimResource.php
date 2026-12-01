@@ -114,6 +114,10 @@ class PrizeClaimResource extends Resource
                         default => 'no verified email',
                     })
                     ->color(fn (PrizeClaim $r) => $r->emailed_at ? 'gray' : ($r->accountConfirmed() && $r->email() ? 'warning' : 'danger')),
+                Tables\Columns\TextColumn::make('contacted_at')
+                    ->label('Contacted')
+                    ->since()
+                    ->placeholder('not yet'),
                 Tables\Columns\TextColumn::make('submitted_at')
                     ->label('Filled in')
                     ->since()
@@ -150,7 +154,16 @@ class PrizeClaimResource extends Resource
                     ->color('gray')
                     ->modalHeading('Private payout link')
                     ->modalContent(fn (PrizeClaim $r) => view('filament.prize-claims.link', ['claim' => $r]))
-                    ->modalSubmitAction(false)
+                    // A winner without an account gets the link from the
+                    // admin by hand. This button is how the public pages
+                    // learn that the winner was contacted.
+                    ->modalSubmitAction(fn (\Filament\Actions\StaticAction $action, PrizeClaim $record) => $record->contacted_at || $record->isSettled()
+                        ? false
+                        : $action->label('I sent this link to the winner'))
+                    ->action(function (PrizeClaim $record) {
+                        app(PrizeClaims::class)->markContacted($record);
+                        Notification::make()->title('Marked as contacted')->success()->send();
+                    })
                     ->modalCancelActionLabel('Close'),
 
                 Tables\Actions\Action::make('notify')

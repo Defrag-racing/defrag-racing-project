@@ -100,6 +100,7 @@ class DefragliveContestController extends Controller
                     : null,
             ] : null,
             'pastWinners' => DefragliveContest::whereNotNull('winner_name')
+                ->with('prizeClaim')
                 ->orderByDesc('drawn_at')
                 ->limit(10)
                 ->get()
@@ -112,6 +113,8 @@ class DefragliveContestController extends Controller
                     'carried_over_amount' => (float) $c->carried_over_amount,
                     'drawn_at' => $c->drawn_at?->toDateString(),
                     'status' => $c->status,
+                    // "contacted" or "received" while the prize is unpaid.
+                    'payout_stage' => $c->prizeClaim?->publicStage(),
                     'winner_seconds' => (int) $c->winner_seconds,
                     'winner_tickets' => (int) $c->winner_tickets,
                     'total_tickets' => (int) $c->total_tickets,

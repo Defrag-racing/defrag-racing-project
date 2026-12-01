@@ -4468,5 +4468,10 @@
     "A Steam login name has only letters, numbers and underscores.": "Un nombre de inicio de sesión de Steam solo tiene letras, números y guiones bajos.",
     "You won a prize:": "Ganaste un premio:",
     "Your prize: :amount - :source": "Tu premio: :amount - :source",
-    "Map: :map": "Mapa: :map"
+    "Map: :map": "Mapa: :map",
+    "Winner contacted": "Ganador contactado",
+    "Payout in progress": "Pago en curso",
+    "The winner got a link to choose how to receive the prize.": "El ganador recibió un enlace para elegir cómo recibir el premio.",
+    "The winner sent their payout details. The admin pays out by hand.": "El ganador envió sus datos de pago. El admin paga a mano.",
+    "Forwarded to the next winner": "Pasado al siguiente ganador"
 }

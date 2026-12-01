@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
 
 /**
  * One winner's prize for one physics of one finished round, and what became
@@ -90,6 +91,12 @@ class CompPayout extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /** The private payout link for this prize, once the winner was due it. */
+    public function prizeClaim(): MorphOne
+    {
+        return $this->morphOne(PrizeClaim::class, 'claimable');
     }
 
     public function donation(): BelongsTo

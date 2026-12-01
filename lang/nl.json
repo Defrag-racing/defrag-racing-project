@@ -4468,5 +4468,10 @@
     "A Steam login name has only letters, numbers and underscores.": "Een Steam-inlognaam bevat alleen letters, cijfers en underscores.",
     "You won a prize:": "Je hebt een prijs gewonnen:",
     "Your prize: :amount - :source": "Je prijs: :amount - :source",
-    "Map: :map": "Map: :map"
+    "Map: :map": "Map: :map",
+    "Winner contacted": "Winnaar gecontacteerd",
+    "Payout in progress": "Uitbetaling bezig",
+    "The winner got a link to choose how to receive the prize.": "De winnaar kreeg een link om te kiezen hoe hij de prijs ontvangt.",
+    "The winner sent their payout details. The admin pays out by hand.": "De winnaar heeft zijn uitbetalingsgegevens gestuurd. De admin betaalt met de hand uit.",
+    "Forwarded to the next winner": "Doorgegeven aan de volgende winnaar"
 }

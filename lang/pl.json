@@ -4468,5 +4468,10 @@
     "A Steam login name has only letters, numbers and underscores.": "Login Steam zawiera tylko litery, cyfry i podkreślenia.",
     "You won a prize:": "Wygrałeś nagrodę:",
     "Your prize: :amount - :source": "Twoja nagroda: :amount - :source",
-    "Map: :map": "Mapa: :map"
+    "Map: :map": "Mapa: :map",
+    "Winner contacted": "Zwycięzca powiadomiony",
+    "Payout in progress": "Wypłata w toku",
+    "The winner got a link to choose how to receive the prize.": "Zwycięzca dostał link, w którym wybierze, jak chce odebrać nagrodę.",
+    "The winner sent their payout details. The admin pays out by hand.": "Zwycięzca wysłał dane do wypłaty. Admin wypłaca ręcznie.",
+    "Forwarded to the next winner": "Przekazane następnemu zwycięzcy"
 }

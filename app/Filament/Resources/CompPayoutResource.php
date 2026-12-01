@@ -59,6 +59,7 @@ class CompPayoutResource extends Resource
     {
         return $table
             ->striped()
+            ->modifyQueryUsing(fn (\Illuminate\Database\Eloquent\Builder $query) => $query->with('prizeClaim'))
             ->defaultSort('id', 'desc')
             ->columns([
                 Tables\Columns\TextColumn::make('round.comp.title')
@@ -115,6 +116,16 @@ class CompPayoutResource extends Resource
                         default => 'success',
                     })
                     ->formatStateUsing(fn (string $state) => CompPayout::LABELS[$state] ?? $state),
+
+                // The payout form behind this prize. Click to pay it out.
+                Tables\Columns\TextColumn::make('payout_form')
+                    ->label('Payout form')
+                    ->badge()
+                    ->size('xs')
+                    ->state(fn ($record) => \App\Models\PrizeClaim::adminStage($record->prizeClaim))
+                    ->color(fn (?string $state) => \App\Models\PrizeClaim::adminStageColor($state))
+                    ->placeholder('-')
+                    ->url(fn ($record) => $record->prizeClaim ? PrizeClaimResource::getUrl('index') : null),
 
                 Tables\Columns\TextColumn::make('resolved_at')
                     ->label('Settled')

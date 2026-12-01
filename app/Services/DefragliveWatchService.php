@@ -491,6 +491,15 @@ class DefragliveWatchService
             'status' => DefragliveContest::STATUS_CLOSED,
         ]);
 
+        // The payout claim, with the account the draw matched as a suggestion
+        // only. The admin confirms it in Prize payouts before anything is
+        // sent: a nick and an mdd id can point at the wrong person.
+        try {
+            app(\App\Services\PrizeClaims::class)->ensureFor($contest->fresh());
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('Contest drawn, but the payout claim failed', ['contest' => $contest->id, 'error' => $e->getMessage()]);
+        }
+
         return $winner;
     }
 

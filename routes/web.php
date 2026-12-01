@@ -387,6 +387,14 @@ Route::post('/demos/upload', [DemosController::class, 'upload'])->name('demos.up
 
 Route::get('/link-account', [SettingsController::class, 'linkAccount'])->name('link-account')->middleware(['auth', 'verified']);
 
+// The payout form behind the private link in the "you won" email. No login:
+// the token is the key, and a DefragLive winner may have no account here.
+Route::get('/prize/{prizeClaim}', [\App\Http\Controllers\PrizeClaimController::class, 'show'])->name('prize.claim.show');
+Route::post('/prize/{prizeClaim}', [\App\Http\Controllers\PrizeClaimController::class, 'store'])
+    // Counts rejected posts too, so it leaves room for typos in an IBAN.
+    ->middleware('throttle:30,60')
+    ->name('prize.claim.store');
+
 Route::post('/settings/socialmedia', [SettingsController::class, 'socialmedia'])->name('settings.socialmedia');
 Route::post('/settings/preferences', [SettingsController::class, 'preferences'])->name('settings.preferences');
 Route::post('/settings/mdd/generate', [SettingsController::class, 'generate'])->name('settings.mdd.generate');

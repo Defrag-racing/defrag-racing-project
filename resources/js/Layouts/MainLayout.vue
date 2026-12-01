@@ -375,6 +375,8 @@
     // for this to be wrong.
     const SYSTEM_PRIORITY = {
         wish_answer: 1,
+        // A prize waits on the winner to say how to pay it.
+        prize_won: 1,
         wish_reply: 1,
         clan_invite: 1,
         clan_request: 1,
@@ -450,6 +452,14 @@
             title: 'text-amber-200',
             badge: 'bg-amber-500',
         },
+        prize_won: {
+            box: 'bg-gradient-to-r from-yellow-500/15 to-amber-500/15 border-yellow-500/40 hover:border-yellow-400/70',
+            dot: 'bg-yellow-400',
+            icon: 'text-yellow-400',
+            prefix: 'text-yellow-300/80 font-semibold',
+            title: 'text-yellow-200',
+            badge: 'bg-yellow-500',
+        },
         wish_done: {
             box: 'bg-gradient-to-r from-fuchsia-500/15 to-purple-500/15 border-fuchsia-500/40 hover:border-fuchsia-400/70',
             dot: 'bg-fuchsia-400',
@@ -483,6 +493,7 @@
         // labelled "Announcement:" - which is exactly what the comment above
         // is about.
         if (type === 'wish_done') return t('Your wish is done:');
+        if (type === 'prize_won') return t('You won a prize:');
         // An answer is a question waiting on the person who asked. The label
         // has to say that, or it reads as news rather than as your turn.
         if (type === 'wish_answer') return t('Your wish needs an answer:');

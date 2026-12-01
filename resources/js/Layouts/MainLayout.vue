@@ -385,6 +385,8 @@
         headhunter_submission: 1,
 
         wish_done: 2,
+        // An admin answered the player's comps demo report.
+        comps_report_reply: 2,
         render_completed: 2,
         clan_accept: 2,
         clan_kick: 2,
@@ -494,6 +496,7 @@
         // is about.
         if (type === 'wish_done') return t('Your wish is done:');
         if (type === 'prize_won') return t('You won a prize:');
+        if (type === 'comps_report_reply') return t('An admin answered your comps report:');
         // An answer is a question waiting on the person who asked. The label
         // has to say that, or it reads as news rather than as your turn.
         if (type === 'wish_answer') return t('Your wish needs an answer:');

@@ -969,6 +969,36 @@ class CompsController extends Controller
     }
 
     /**
+     * The signed-in player's comps demo reports, newest first, with the
+     * admin's answer where there is one. The bell and the email link here.
+     */
+    public function reports(Request $request)
+    {
+        $reports = CompDemoReport::where('reported_by', $request->user()->id)
+            ->with(['demo', 'submission.demo', 'submission.round.comp'])
+            ->latest('id')
+            ->limit(100)
+            ->get()
+            ->map(function (CompDemoReport $r) {
+                $demo = $r->demo ?? $r->submission?->demo;
+
+                return [
+                    'id' => $r->id,
+                    'kind' => $r->kind,
+                    'filename' => $demo?->original_filename,
+                    'comp' => $r->submission?->round?->comp?->title,
+                    'reason' => $r->reason,
+                    'status' => $r->status,
+                    'reply' => $r->admin_reply,
+                    'created_at' => $r->created_at?->toIso8601String(),
+                    'resolved_at' => $r->resolved_at?->toIso8601String(),
+                ];
+            });
+
+        return Inertia::render('Comps/Reports', ['reports' => $reports]);
+    }
+
+    /**
      * Voting needs an account with a linked MDD profile. The prize for winning
      * is a wildcard, so a bare sign-up form would be an invitation to vote with
      * as many accounts as you can be bothered to make.

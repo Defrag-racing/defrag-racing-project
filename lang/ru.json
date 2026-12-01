@@ -4473,5 +4473,17 @@
     "Payout in progress": "Выплата в процессе",
     "The winner got a link to choose how to receive the prize.": "Победитель получил ссылку, чтобы выбрать способ получения приза.",
     "The winner sent their payout details. The admin pays out by hand.": "Победитель отправил данные для выплаты. Админ выплачивает вручную.",
-    "Forwarded to the next winner": "Передано следующему победителю"
+    "Forwarded to the next winner": "Передано следующему победителю",
+    "An admin answered your comps report": "Админ ответил на твою жалобу по comps",
+    "An admin answered your comps report:": "Админ ответил на твою жалобу по comps:",
+    "Hi :name,": "Привет, :name,",
+    "An admin answered your report about the demo :demo.": "Админ ответил на твою жалобу о демо :demo.",
+    "Your report": "Твоя жалоба",
+    "Answer": "Ответ",
+    "My comps reports": "Мои жалобы по comps",
+    "Reports you sent about comps demos, and what the admin answered.": "Жалобы, которые ты отправил по демо comps, и что ответил админ.",
+    "You have not sent any reports yet.": "Ты ещё не отправлял жалоб.",
+    "Report accepted": "Жалоба принята",
+    "Report closed": "Жалоба закрыта",
+    "The admin closed this report without a message.": "Админ закрыл эту жалобу без сообщения."
 }

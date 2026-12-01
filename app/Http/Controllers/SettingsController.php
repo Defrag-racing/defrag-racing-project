@@ -113,6 +113,8 @@ class SettingsController extends Controller
     }
 
     public function generate (Request $request) {
+        $this->normalizeProfileLink($request);
+
         $request->validate([
             'profile_link' => ['required', 'string', 'url:http,https', new MddProfile]
         ]);
@@ -135,6 +137,27 @@ class SettingsController extends Controller
             'image'         =>      $generator->generate($id),
             'name'          =>      $generator->get_name($id)
         ];
+    }
+
+    /**
+     * Players paste the link the way the address bar shows it: without
+     * https://, with www., or only the id. The url rule refused all of these
+     * with "must be a valid URL", and players gave up on linking. Each form
+     * becomes https://q3df.org/profil?id=N before validation.
+     */
+    private function normalizeProfileLink(Request $request): void
+    {
+        $link = trim((string) $request->input('profile_link', ''));
+
+        if (ctype_digit($link)) {
+            $link = 'https://q3df.org/profil?id=' . $link;
+        } elseif (! preg_match('#^https?://#i', $link)) {
+            $link = 'https://' . $link;
+        }
+
+        $link = preg_replace('#^https?://(www\.)?q3df\.org/#i', 'https://q3df.org/', $link);
+
+        $request->merge(['profile_link' => $link]);
     }
 
     public function get_profile_id($profile_link) {
@@ -192,6 +215,8 @@ class SettingsController extends Controller
     }
 
     public function verify(Request $request) {
+        $this->normalizeProfileLink($request);
+
         $request->validate([
             'profile_link' => ['required', 'string', 'url:http,https', new MddProfile]
         ]);

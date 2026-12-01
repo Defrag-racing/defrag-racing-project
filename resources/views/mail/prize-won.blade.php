@@ -2,6 +2,10 @@
 # {{ __('Congratulations, :name!', ['name' => $name]) }}
 
 {{ __('You won :amount in :source.', ['amount' => $amount, 'source' => $source]) }}
+@if ($map)
+
+{{ __('Map: :map', ['map' => $map]) }}
+@endif
 
 {{ __('Tell us how you want to receive it: a bank transfer, Revolut, crypto or a Steam wallet top-up. You can also give the prize back to the community.') }}
 

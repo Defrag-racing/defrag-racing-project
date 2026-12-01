@@ -4453,7 +4453,6 @@
     "Update my details": "Upravit moje údaje",
     "Send": "Odeslat",
     "This page is only for you. Do not share its address.": "Tahle stránka je jen pro tebe. Její adresu nikomu neposílej.",
-    "You won a prize on defrag.racing": "Vyhrál(a) jsi cenu na defrag.racing",
     "the comps :title (:physics)": "comps :title (:physics)",
     "the DefragLive contest \":title\"": "DefragLive soutěži „:title“",
     "Congratulations, :name!": "Gratulujeme, :name!",
@@ -4467,5 +4466,7 @@
     "This BIC / SWIFT code is not valid.": "Tenhle kód BIC / SWIFT není platný.",
     "This address does not look like a :network address.": "Tahle adresa nevypadá jako adresa pro :network.",
     "A Steam login name has only letters, numbers and underscores.": "Přihlašovací jméno do Steamu obsahuje jen písmena, čísla a podtržítka.",
-    "You won a prize:": "Vyhrál(a) jsi cenu:"
+    "You won a prize:": "Vyhrál(a) jsi cenu:",
+    "Your prize: :amount - :source": "Tvoje výhra: :amount - :source",
+    "Map: :map": "Mapa: :map"
 }

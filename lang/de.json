@@ -4453,7 +4453,6 @@
     "Update my details": "Meine Angaben aktualisieren",
     "Send": "Senden",
     "This page is only for you. Do not share its address.": "Diese Seite ist nur für dich. Teile ihre Adresse mit niemandem.",
-    "You won a prize on defrag.racing": "Du hast auf defrag.racing einen Preis gewonnen",
     "the comps :title (:physics)": "den Comps :title (:physics)",
     "the DefragLive contest \":title\"": "dem DefragLive-Wettbewerb „:title“",
     "Congratulations, :name!": "Herzlichen Glückwunsch, :name!",
@@ -4467,5 +4466,7 @@
     "This BIC / SWIFT code is not valid.": "Dieser BIC / SWIFT-Code ist ungültig.",
     "This address does not look like a :network address.": "Diese Adresse sieht nicht wie eine :network-Adresse aus.",
     "A Steam login name has only letters, numbers and underscores.": "Ein Steam-Anmeldename enthält nur Buchstaben, Zahlen und Unterstriche.",
-    "You won a prize:": "Du hast einen Preis gewonnen:"
+    "You won a prize:": "Du hast einen Preis gewonnen:",
+    "Your prize: :amount - :source": "Dein Gewinn: :amount - :source",
+    "Map: :map": "Map: :map"
 }

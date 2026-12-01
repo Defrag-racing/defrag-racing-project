@@ -69,7 +69,7 @@ return [
             // web VPS. A crawler that asked for 300 map pages a minute took
             // all 4, and the site gave no answer for 5 to 10 minutes at a
             // time. A worker waits on MySQL most of the time, so more workers
-            // than CPUs is fine. Each costs about 90 MB.
+            // than CPUs is fine. Each holds 145 to 165 MB on production.
             'worker_num' => (int) env('OCTANE_WORKERS', 8),
         ],
     ],

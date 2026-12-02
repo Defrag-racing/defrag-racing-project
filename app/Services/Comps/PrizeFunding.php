@@ -27,24 +27,17 @@ class PrizeFunding
 {
     private ?Collection $loaded = null;
 
-    public function __construct(private CompSettings $settings)
-    {
-    }
-
     /**
      * What one physics wins in weekly number `$compNumber`, in euro.
      *
-     * Falls back to the flat setting when nothing funds that week, because an
-     * unfunded week is not necessarily a week that pays nothing - it is much
-     * more often a week nobody has got round to recording yet, and dropping
-     * the prize to zero would announce that to everyone.
+     * Only the donations that cover that week. A week nobody funded pays
+     * nothing. There used to be a flat amount from the settings for such a
+     * week, and the page then promised money that no donation stood behind.
      */
     public function perPhysicsFor(int $compNumber): float
     {
-        $funded = $this->covering($compNumber)
-            ->sum(fn (SiteDonation $d) => $d->compsPerPhysics());
-
-        return $funded > 0 ? round($funded, 2) : (float) $this->settings->prizeEur();
+        return round((float) $this->covering($compNumber)
+            ->sum(fn (SiteDonation $d) => $d->compsPerPhysics()), 2);
     }
 
     /**
@@ -54,7 +47,7 @@ class PrizeFunding
      * week pays what its players were told it would. That is right for a week
      * being played and wrong for one that has not started: money donated
      * today has to be able to raise next week, and a round created before the
-     * donation existed would otherwise sit there advertising the old flat rate
+     * donation existed would otherwise sit there advertising no prize at all
      * while the page above it says the pool is fifty euro over ten weeks.
      *
      * So a round that has not started yet is quoted from the pool as it stands

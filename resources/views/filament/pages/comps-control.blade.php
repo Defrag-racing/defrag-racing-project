@@ -52,12 +52,6 @@
                         <input type="number" wire:model="poolSize" min="2" max="20" class="w-24 text-sm rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-800" />
                     </div>
 
-                    <div class="pt-3 border-t border-gray-200 dark:border-white/10">
-                        <label class="block text-xs text-gray-500 mb-1">Prize per weekly, per physics (EUR)</label>
-                        <input type="number" wire:model="prizeEur" min="0" max="10000" class="w-24 text-sm rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-800" />
-                        <p class="text-xs text-gray-500 mt-1">Only the fallback for a week nobody has funded. What a funded week pays comes from the donations that cover it - see Donations.</p>
-                    </div>
-
                 </div>
 
                 <button wire:click="saveSettings"

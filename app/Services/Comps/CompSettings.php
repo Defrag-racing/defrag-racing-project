@@ -24,7 +24,6 @@ class CompSettings
     public const KEY_VOTING_LEAD_HOURS = 'comps_voting_lead_hours';
     public const KEY_POOL_SIZE = 'comps_pool_size';
     public const KEY_ENABLED = 'comps_weekly_enabled';
-    public const KEY_PRIZE_EUR = 'comps_prize_eur';
     public const KEY_CONTACT_USER_ID = 'comps_contact_user_id';
 
     /** Prague, not UTC. In UTC the hour would drift by one across the year. */
@@ -66,19 +65,6 @@ class CompSettings
     public function weeklyEnabled(): bool
     {
         return SiteSetting::getBool(self::KEY_ENABLED, false);
-    }
-
-    /**
-     * What a weekly pays its winners, in euro, per physics.
-     *
-     * A setting rather than a constant because the number is a promise made to
-     * players and the person making it should be able to change it without a
-     * deploy. Zero hides the prize from the page entirely, which is what an
-     * unfunded week should look like.
-     */
-    public function prizeEur(): int
-    {
-        return (int) SiteSetting::get(self::KEY_PRIZE_EUR, '5');
     }
 
     /**

@@ -263,10 +263,9 @@ class CompScheduler
                 // what every earlier week paid.
                 //
                 // From whoever is funding this particular week - see
-                // PrizeFunding, which falls back to the flat setting when
-                // nobody is. A donation recorded AFTER the week was created
-                // does not reach it on its own; that is what the per-round
-                // prize field in admin is for.
+                // PrizeFunding. A week nobody funds pays nothing. The stamp
+                // is refreshed when the round starts, so a donation recorded
+                // during the voting week still reaches it.
                 'prize_eur' => $this->funding->perPhysicsFor($number),
             ]);
 

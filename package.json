@@ -21,7 +21,8 @@
         "vue": "^3.2.31"
     },
     "overrides": {
-        "tar": "^7.5.13"
+        "tar": "^7.5.13",
+        "postcss-selector-parser": "^6.1.6"
     },
     "dependencies": {
         "@tiptap/extension-image": "^3.21.0",

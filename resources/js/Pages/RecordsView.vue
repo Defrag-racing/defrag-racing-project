@@ -4,6 +4,7 @@
     import AmnestyBanner from '@/Components/AmnestyBanner.vue';
     import Pagination from '@/Components/Basic/Pagination.vue';
     import Dropdown from '@/Components/Laravel/Dropdown.vue';
+    import { useDeferredProps } from '@/utils/deferredProps';
     import { watchEffect, ref, computed, onMounted } from 'vue';
 
     const page = usePage();

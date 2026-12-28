@@ -100,7 +100,7 @@
                 :title="$t('Watch a run of this map')"
             >
                 <span class="w-14 h-14 rounded-full bg-red-600/90 group-hover:bg-red-500 flex items-center justify-center transition-colors">
-                    <svg class="w-6 h-6 text-white ml-1" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                    <svg class="w-8 h-8 text-white ml-1" viewBox="0 0 28 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
                 </span>
             </button>
 
